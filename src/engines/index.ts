@@ -10,7 +10,7 @@ export async function resolveAudio(song: Song): Promise<string> {
   if (song.audioUrl) return song.audioUrl
   const cached = demoCache.get(song.id)
   if (cached) return cached
-  const blob = await renderSong(song.seed, song.style + ' ' + song.prompt, song.duration)
+  const blob = await renderSong(song.seed, song.style + ' ' + song.prompt, song.duration, song.params)
   const url = URL.createObjectURL(blob)
   demoCache.set(song.id, url)
   return url
@@ -33,6 +33,7 @@ async function openEngine(req: GenerateRequest, s: Settings): Promise<GenerateRe
       lyrics: req.instrumental ? '' : req.lyrics,
       duration: req.duration,
       seed: req.seed,
+      params: req.params,
     }),
   })
   if (!res.ok) throw new Error(`El servidor respondió ${res.status}`)
@@ -62,6 +63,7 @@ async function apiEngine(req: GenerateRequest, s: Settings): Promise<GenerateRes
       lyrics: req.instrumental ? '' : req.lyrics,
       instrumental: req.instrumental,
       duration: req.duration,
+      params: req.params,
     }),
   })
   if (!start.ok) throw new Error(`La API respondió ${start.status}`)

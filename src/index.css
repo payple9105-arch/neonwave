@@ -103,3 +103,11 @@ input[type=search] { width: 100%; background: var(--panel); border: 1px solid va
 .nowclose { align-self: flex-start; font-size: 2rem; color: var(--muted); line-height: 1; } .nowlyrics { max-width: 520px; text-align: left; }
 @media (max-width: 760px) { .pleft { width: auto; flex: 1; } .vol { display: none; } }
 .modalbox .logo { display: block; }
+
+/* ---- selectores ---- */
+.acc { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin: 10px 0; padding: 4px 14px; }
+.acc summary { cursor: pointer; padding: 10px 0; font-weight: 700; display: flex; justify-content: space-between; } .acc summary small { color: var(--muted); font-weight: 500; }
+.picker { padding-bottom: 10px; } .picker input[type=search] { margin: 8px 0; }
+.chip.small { padding: 4px 11px; font-size: .9rem; } .chip.static { cursor: default; color: var(--text); border-color: var(--violet); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; } select { width: 100%; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; color: var(--text); }
+@media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }

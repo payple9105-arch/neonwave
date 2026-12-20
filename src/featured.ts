@@ -18,4 +18,8 @@ export const FEATURED: Song[] = [
   mk(10, 'Voltaje', 'rock metal energetic', 'Riffs potentes para entrenar'),
   mk(11, 'Idol de Cristal', 'anime pop idol', 'Canción de estrella pop animada'),
   mk(12, 'Órbita Silenciosa', 'ambient space drone', 'Viaje lento por el espacio'),
+  mk(13, 'Noche en el Bar Azul', 'jazz swing saxofón piano', 'Jazz suave de madrugada'),
+  mk(14, 'Calor de Verano', 'reggaeton dembow tropical', 'Ritmo veraniego para bailar'),
+  mk(15, 'Sombras de la Ciudad', 'trap dark 808', 'Trap oscuro con graves profundos'),
+  mk(16, 'Sinfonía del Alba', 'orquestal cinematic cuerdas', 'Amanecer épico con orquesta'),
 ]

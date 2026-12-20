@@ -1,5 +1,18 @@
 export type EngineId = 'demo' | 'open' | 'api'
 
+export interface Params {
+  genres: string[]
+  instruments: string[]
+  moods: string[]
+  vocal: string
+  language: string
+  bpm: number | null
+  key: string
+  exclude: string
+  weirdness: number
+  styleInfluence: number
+}
+
 export interface Song {
   id: string
   title: string
@@ -17,6 +30,7 @@ export interface Song {
   error?: string
   createdAt: number
   featured?: boolean
+  params?: Params
 }
 
 export interface Playlist {
@@ -41,6 +55,7 @@ export interface GenerateRequest {
   instrumental: boolean
   duration: number
   seed: number
+  params?: Params
 }
 
 export interface GenerateResult {

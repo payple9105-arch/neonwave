@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { FEATURED } from '../featured'
 import SongRow from '../components/SongRow'
 
-const GENRES = ['Todo', 'synthwave', 'anime', 'lofi', 'rock', 'pop', 'ambient', 'epic']
+const GENRES = ['Todo', 'synthwave', 'anime', 'lofi', 'rock', 'pop', 'ambient', 'epic', 'jazz', 'reggaeton', 'trap', 'orquestal']
 
 export default function Explore() {
   const [q, setQ] = useState('')

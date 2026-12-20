@@ -26,7 +26,7 @@ interface State {
   setCredits: (n: number) => void
   mergeFromCloud: (songs: Song[], playlists: Playlist[]) => void
   setSettings: (p: Partial<Settings>) => void
-  createSong: (req: Omit<GenerateRequest, 'seed' | 'duration'>) => Promise<string | null>
+  createSong: (req: Omit<GenerateRequest, 'seed' | 'duration'> & { duration?: number }) => Promise<string | null>
   toggleLike: (id: string) => void
   removeSong: (id: string) => void
   addPlay: (id: string) => void
@@ -82,16 +82,17 @@ export const useStore = create<State>()(
           toast('No tienes créditos suficientes.', 'error')
           return null
         }
+        const duration = req.duration ?? settings.duration
         const id = uid()
         const seed = Math.floor(Math.random() * 2 ** 31)
         const song: Song = {
-          id, seed, duration: settings.duration, engine: settings.engine,
+          id, seed, duration, engine: settings.engine, params: req.params,
           title: req.title.trim() || 'Sin título', prompt: req.prompt, style: req.style,
           lyrics: req.lyrics, instrumental: req.instrumental,
           liked: false, plays: 0, status: 'generating', createdAt: Date.now(),
         }
         set((s) => ({ songs: [song, ...s.songs], credits: server ?? Math.max(0, s.credits - COST) }))
-        generate(settings.engine, { ...req, seed, duration: settings.duration }, settings)
+        generate(settings.engine, { ...req, seed, duration }, settings)
           .then((r) => {
             set((s) => ({ songs: s.songs.map((x) => (x.id === id ? { ...x, status: 'ready', audioUrl: r.audioUrl, duration: r.duration ?? x.duration } : x)) }))
             toast(`«${song.title}» está lista`, 'ok')
