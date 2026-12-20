@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware'
 import type { GenerateRequest, Playlist, Settings, Song } from './types'
 import { generate } from './engines'
 import { FEATURED } from './featured'
-import { refundCredits, removeFromCloud, spendCredits } from './cloud'
+import { removeFromCloud } from './cloud'
 import { toast } from './ui'
 
 const uid = () => Math.random().toString(36).slice(2, 10)
@@ -71,16 +71,10 @@ export const useStore = create<State>()(
       setSettings: (p) => set((s) => ({ settings: { ...s.settings, ...p } })),
       createSong: async (req) => {
         const { settings } = get()
-        let server: number | null
-        try {
-          server = await spendCredits(COST)
-        } catch (e) {
-          toast((e as Error).message, 'error')
-          return null
-        }
-        if (server === -1 || (server === null && get().credits < COST)) {
-          toast('No tienes créditos suficientes.', 'error')
-          return null
+        // Solo el motor en la nube cuesta créditos; los descuenta el servidor.
+        if (settings.engine === 'cloud') {
+          if (!get().user) { toast('Inicia sesión en Perfil para usar el motor en la nube.', 'error'); return null }
+          if (get().credits < COST) { toast('No tienes créditos suficientes.', 'error'); return null }
         }
         const duration = req.duration ?? settings.duration
         const id = uid()
@@ -91,19 +85,15 @@ export const useStore = create<State>()(
           lyrics: req.lyrics, instrumental: req.instrumental,
           liked: false, plays: 0, status: 'generating', createdAt: Date.now(),
         }
-        set((s) => ({ songs: [song, ...s.songs], credits: server ?? Math.max(0, s.credits - COST) }))
+        set((s) => ({ songs: [song, ...s.songs] }))
         generate(settings.engine, { ...req, seed, duration }, settings)
           .then((r) => {
-            set((s) => ({ songs: s.songs.map((x) => (x.id === id ? { ...x, status: 'ready', audioUrl: r.audioUrl, duration: r.duration ?? x.duration } : x)) }))
+            set((s) => ({ songs: s.songs.map((x) => (x.id === id ? { ...x, status: 'ready', audioUrl: r.audioUrl, audioPath: r.audioPath, duration: r.duration ?? x.duration } : x)) }))
             toast(`«${song.title}» está lista`, 'ok')
           })
-          .catch(async (e: Error) => {
-            const refunded = await refundCredits(COST)
-            set((s) => ({
-              credits: refunded ?? s.credits + COST,
-              songs: s.songs.map((x) => (x.id === id ? { ...x, status: 'failed', error: e.message } : x)),
-            }))
-            toast('No se pudo crear la canción. Te devolvimos los créditos.', 'error')
+          .catch((e: Error) => {
+            set((s) => ({ songs: s.songs.map((x) => (x.id === id ? { ...x, status: 'failed', error: e.message } : x)) }))
+            toast(e.message || 'No se pudo crear la canción.', 'error')
           })
         return id
       },

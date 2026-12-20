@@ -24,3 +24,7 @@ Requiere Android Studio (SDK + JDK 17+). El proyecto android/ ya está creado.
 ## iPhone
 - Sin Mac: abre la app web en Safari > Compartir > "Agregar a pantalla de inicio" (PWA con íconos y pantalla completa).
 - App nativa: npm run build && npx cap sync ios && npx cap open ios   # requiere Mac con Xcode y cuenta de Apple Developer para publicar
+
+## Motor en la nube (NeonWave Cloud)
+Función `neonwave-music` en Supabase: valida sesión, descuenta créditos en el servidor, llama a ElevenLabs Music y guarda el mp3 en el bucket privado `nw-audio`.
+Falta solo el secreto `ELEVENLABS_API_KEY` (Supabase → Edge Functions → Secrets). Sin él la función responde 503.

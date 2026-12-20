@@ -1,4 +1,4 @@
-export type EngineId = 'demo' | 'open' | 'api'
+export type EngineId = 'demo' | 'open' | 'api' | 'cloud'
 
 export interface Params {
   genres: string[]
@@ -24,6 +24,7 @@ export interface Song {
   duration: number
   engine: EngineId
   audioUrl?: string
+  audioPath?: string
   liked: boolean
   plays: number
   status: 'generating' | 'ready' | 'failed'
@@ -60,5 +61,6 @@ export interface GenerateRequest {
 
 export interface GenerateResult {
   audioUrl?: string
+  audioPath?: string
   duration?: number
 }

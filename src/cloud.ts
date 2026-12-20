@@ -1,11 +1,9 @@
-import { createClient } from '@supabase/supabase-js'
 import { useStore } from './store'
 import { toast, useUi } from './ui'
 import type { Playlist, Song } from './types'
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const key = import.meta.env.VITE_SUPABASE_KEY as string | undefined
-export const supabase = url && key ? createClient(url, key) : null
+import { supabase } from './supabase'
+export { supabase }
 
 // Sincronización: la nube guarda los metadatos (jsonb) de canciones y listas de cada usuario.
 // Las canciones demo se regeneran por semilla; las de otros motores guardan su audioUrl.
@@ -25,19 +23,6 @@ export async function refreshCredits() {
   const { data, error } = await supabase.rpc('nw_get_credits')
   if (!error && typeof data === 'number') useStore.getState().setCredits(data)
 }
-/** null = modo local (sin sesión); -1 = saldo insuficiente; otro = saldo nuevo */
-export async function spendCredits(amount: number): Promise<number | null> {
-  if (!supabase || !useStore.getState().user) return null
-  const { data, error } = await supabase.rpc('nw_spend_credits', { amount })
-  if (error) throw new Error('No se pudo verificar tu saldo de créditos.')
-  return data as number
-}
-export async function refundCredits(amount: number): Promise<number | null> {
-  if (!supabase || !useStore.getState().user) return null
-  const { data, error } = await supabase.rpc('nw_refund_credits', { amount })
-  return error ? null : (data as number)
-}
-
 let timer: ReturnType<typeof setTimeout> | undefined
 function schedulePush() {
   clearTimeout(timer)

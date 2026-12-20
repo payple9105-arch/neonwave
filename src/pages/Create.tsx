@@ -36,7 +36,8 @@ export default function Create() {
 
   const styleText = [style.trim(), ...p.genres, ...p.moods, ...p.instruments].filter(Boolean).join(', ')
   const hasInput = mode === 'simple' ? prompt.trim() : styleText || lyrics.trim()
-  const enough = credits >= COST
+  const isCloud = settings.engine === 'cloud'
+  const enough = !isCloud || credits >= COST
 
   const submit = async () => {
     if (busy) return
@@ -125,7 +126,7 @@ export default function Create() {
         Instrumental (sin voz)
       </label>
 
-      <div className="enginebox">Motor: <strong>{engine.label}</strong> · Créditos: <strong>{credits}</strong> ({COST} por canción)</div>
+      <div className="enginebox">Motor: <strong>{engine.label}</strong> {isCloud ? <> · Créditos: <strong>{credits}</strong> ({COST} por canción)</> : <> · Gratis e ilimitado</>}</div>
       {settings.engine === 'demo' && mode === 'custom' && <p className="sub">El motor demo usa género, instrumentos, tempo, tonalidad y rareza. Voz, idioma, exclusiones y fidelidad solo los aprovechan los motores reales.</p>}
       {!enough && <p className="error">No tienes créditos suficientes para crear otra canción.</p>}
       <button className="cta" disabled={!hasInput || !enough || busy} onClick={submit}>{busy ? 'Creando…' : '⚡ Crear canción'}</button>
