@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  base: process.env.BASE_PATH || '/',
   build: { rollupOptions: { output: { manualChunks: (id: string) => (id.includes('@supabase') ? 'supabase' : id.includes('node_modules/react') ? 'react' : undefined) } } },
   plugins: [
     react(),

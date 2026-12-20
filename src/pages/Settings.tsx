@@ -27,7 +27,7 @@ export default function Settings() {
   const forgot = async () => {
     if (!supabase) return
     if (!email) return setMsg('Escribe tu correo arriba y vuelve a tocar «Olvidé mi contraseña».')
-    const r = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/` })
+    const r = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}${import.meta.env.BASE_URL}` })
     setMsg(r.error ? r.error.message : 'Te enviamos un correo para restablecer tu contraseña.')
   }
   const savePass = async () => {

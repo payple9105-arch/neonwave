@@ -51,7 +51,7 @@ export default function PlayerBar() {
   useEffect(() => {
     if (!song || !('mediaSession' in navigator)) return
     const ms = navigator.mediaSession
-    ms.metadata = new MediaMetadata({ title: song.title, artist: 'NeonWave', album: song.style, artwork: [{ src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] })
+    ms.metadata = new MediaMetadata({ title: song.title, artist: 'NeonWave', album: song.style, artwork: [{ src: `${import.meta.env.BASE_URL}icon-512.png`, sizes: '512x512', type: 'image/png' }] })
     ms.setActionHandler('play', () => setPlaying(true))
     ms.setActionHandler('pause', () => setPlaying(false))
     ms.setActionHandler('previoustrack', prev)
